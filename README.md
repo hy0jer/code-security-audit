@@ -36,7 +36,20 @@
 
 ## 安装
 
-### Muse
+### npx（推荐，需 Node ≥ 18）
+
+> 注：本仓库目前为私有，`npx` 方式需在 npm 包发布后可用；发布前请用下方 git clone / 手动复制方式。
+
+```bash
+npx code-security-audit            # 默认装到 ./.agents/skills/code-security-audit
+npx code-security-audit --claude   # Claude Code: ~/.claude/skills/code-security-audit
+npx code-security-audit --codex    # Codex: ~/.codex/skills/code-security-audit
+npx code-security-audit --muse     # Muse: ~/workspace/custom-skills/code-security-audit
+npx code-security-audit --target <dir>   # 指定目录
+npx code-security-audit --force    # 覆盖已存在的安装
+```
+
+### Muse（git clone）
 
 将本仓库克隆到自定义 skills 目录：
 
