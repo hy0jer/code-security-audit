@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Code Security Audit logo">
+  <defs>
+    <linearGradient id="shield" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b3b5e"/>
+      <stop offset="55%" stop-color="#0e5a7d"/>
+      <stop offset="100%" stop-color="#0aa2a5"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#0e7490"/>
+    </linearGradient>
+  </defs>
+  <!-- shield -->
+  <path d="M120 14 L196 42 V112 C196 162 164 200 120 226 C76 200 44 162 44 112 V42 Z"
+        fill="url(#shield)" stroke="url(#rim)" stroke-width="5" stroke-linejoin="round"/>
+  <!-- inner shield highlight -->
+  <path d="M120 30 L182 53 V112 C182 154 156 187 120 209 C84 187 58 154 58 112 V53 Z"
+        fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="2"/>
+  <!-- code brackets </> -->
+  <g fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="96,88 66,118 96,148"/>
+    <polyline points="144,88 174,118 144,148"/>
+  </g>
+  <line x1="131" y1="82" x2="109" y2="154" stroke="#22d3ee" stroke-width="12" stroke-linecap="round"/>
+  <!-- audit check dot -->
+  <circle cx="120" cy="180" r="7" fill="#22d3ee"/>
+</svg>

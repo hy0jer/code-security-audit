@@ -1,6 +1,18 @@
+<div align="center">
+
+<img src="assets/logo.svg" alt="Code Security Audit" width="140" height="140"/>
+
 # Code Security Audit
 
 **专业级 AI 自动化安全研究体系** —— 面向 AI Agent 的代码安全审计 Skill，从漏洞发现到负责任披露的完整闭环。
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-2.0.0-0aa2a5.svg)](#)
+[![Skill](https://img.shields.io/badge/type-agent--skill-0e5a7d.svg)](#)
+
+**简体中文** | [English](README.en.md)
+
+</div>
 
 ## 核心能力
 
@@ -111,7 +123,7 @@ git clone https://github.com/hy0jer/code-security-audit.git ~/workspace/custom-s
 SKILL.md            入口：审计流程、质量门、安全边界
 references/         22 个专题参考（威胁建模、多 Agent、证据账本、变体分析等）
 scripts/            侦察与危险点扫描工具（只读静态分析）
-assets/             报告模板
+assets/             报告模板与 logo
 ```
 
 ## License
