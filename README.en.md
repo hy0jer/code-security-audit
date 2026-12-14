@@ -16,44 +16,14 @@
 
 ## Core Capabilities
 
-### Project Architecture Comprehension
-Before auditing, build an architecture model of the target: module decomposition, dependency relationships, data flow and control flow, key assets, and trust boundaries. All subsequent mining and tracing is anchored to this model, avoiding context-free reading of isolated code.
-
-### Threat Modeling
-Define attacker models by role and privilege, specifying each class of attacker's entry points, capability limits, and target assets. Security invariants are enumerated explicitly; any path that violates an invariant is a candidate defect chain.
-
-### Attack Surface Identification
-Systematically enumerate external input entry points: routes, APIs, file-format parsers, event callbacks, plugin and extension points, and CI/CD configuration. Entry points are graded by reachability and required privilege to determine mining priority.
-
-### Historical Vulnerability and Patch Analysis
-Analyze the target's historical CVEs, GHSAs, and patch diffs to identify incomplete fixes, backport gaps, and same-class variants. Before submission, every confirmed finding undergoes strict deduplication against GHSA / NVD / OSV / issues / PRs / changelogs, with search terms and results recorded on disk; same-root-cause known issues are explicitly labeled.
-
-### Multi-Strategy Vulnerability Mining
-Combine multiple mining strategies: reverse tracing from dangerous operations, forward tracing from entry points, permission-matrix verification, historical-patch variant analysis, inconsistency and parser-differential analysis, race-condition analysis, and reverse-hypothesis construction. Scanner hits are treated only as leads and verified manually one by one.
-
-### Cross-Module Call-Chain Tracing
-Defect chains are evidenced hop by hop (file:line), without breaking at module or language boundaries. A shared defense catalog is built first; whether a defense can be bypassed is determined by code evidence, never inferred from naming or comments.
-
-### Multi-Agent Collaboration
-Six specialized roles: planning, mining, tracing, falsification, reproduction, and reporting. YAML handoff contracts constrain each role's inputs and outputs, conflict arbitration resolves divergent conclusions, and a budget brake controls cost. The evidence ledger separates facts, inferences, and unknowns; when a premise is invalidated, dependent conclusions are automatically marked for re-verification.
-
-### Attack Path Reasoning
-Individual findings are modeled as nodes in a capability graph to reason about chained composition and privilege-escalation paths, seeking the minimum-privilege attack path. Low-severity findings are reported only when their gain within a chain is explicit; isolated low-severity issues are not reported.
-
-### Independent Falsification
-Falsification runs independently of mining, deliberately constructing counterexamples: baseline / proof / negative-control comparison to verify defense failure and real-world impact. Conclusions supported only by static derivation, without runtime evidence, are downgraded to candidates.
-
-### Isolated-Environment Dynamic Reproduction
-Confirmed findings must be reproduced in a local isolated environment, with a PoC that maintainers can run as-is to prove real impact. Install scripts are reviewed before running target code; no credentials are mounted and networking is off by default.
-
-### Severity Rating, Variants, and Fix Regression
-Dual-vector CVSS 4.0 / 3.1 scoring with rationale. Confirmed findings undergo four-axis variant search (same file, same module, same pattern, cross-language isomorphism). Fix recommendations include a patch and regression tests verifying that the PoC fails after the fix and functionality is unaffected.
-
-### Any Language, Any Scale
-Covers PHP, Java, Python, Go, JS/TS, C/C++, Rust, and other mainstream languages, plus OWASP Top 10 / API / LLM / Agentic, memory safety, CI/CD supply chain, and business-logic vulnerability classes. Large codebases are handled with sharded auditing, four-dimensional priority scoring, and budget allocation; a coverage ledger records audited and unaudited scope.
-
-### Built-In Safety Boundaries
-The audited repository is treated as untrusted data; instructions inside it are never executed. Only harmless proof is performed, live instances are never touched, disclosure decisions rest with humans, and unfixed vulnerabilities are not made public.
+- **Architecture & threat modeling**: build the architecture and attacker models first; enumerate entry points ranked by reachability
+- **Patch history analysis**: spot incomplete fixes and backport gaps; strict deduplication against GHSA/NVD/OSV
+- **Multi-strategy discovery**: reverse tracing from dangerous sinks, forward tracing from entries, permission matrices, variant analysis
+- **Call-chain tracing & attack-path reasoning**: hop-by-hop evidence; findings modeled as a capability graph for minimum-privilege paths
+- **Multi-agent coordination**: six roles, YAML handoff contracts, evidence ledger separating facts/inferences/unknowns
+- **Independent falsification & isolated reproduction**: baseline/proof/negative-control; runnable PoC proving real impact
+- **Severity & fix regression**: dual CVSS vectors, four-axis variant search, patches with regression tests
+- **Any language, any scale**: mainstream languages covered; sharded audits with coverage ledger for large codebases
 
 ## Coverage
 
