@@ -4,11 +4,11 @@
 
 # Code Security Audit
 
-**A professional AI-driven security research system** — a code security audit skill for AI agents, covering the full loop from vulnerability discovery to responsible disclosure.
+**Code Security Audit** is a systematic code security auditing methodology and toolkit, covering the full workflow from vulnerability discovery and verification to severity rating and responsible disclosure.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-2.0.0-0aa2a5.svg)](#)
-[![Skill](https://img.shields.io/badge/type-agent--skill-0e5a7d.svg)](#)
+[![Skill](https://img.shields.io/badge/type-security--audit-0e5a7d.svg)](#)
 
 [简体中文](README.md) | **English**
 
@@ -20,7 +20,7 @@
 - **Patch history analysis**: spot incomplete fixes and backport gaps; strict deduplication against GHSA/NVD/OSV
 - **Multi-strategy discovery**: reverse tracing from dangerous sinks, forward tracing from entries, permission matrices, variant analysis
 - **Call-chain tracing & attack-path reasoning**: hop-by-hop evidence; findings modeled as a capability graph for minimum-privilege paths
-- **Multi-agent coordination**: six roles, YAML handoff contracts, evidence ledger separating facts/inferences/unknowns
+- **Multi-role coordination**: planning, discovery, tracing, falsification, reproduction, and reporting roles; evidence ledger separating facts/inferences/unknowns
 - **Independent falsification & isolated reproduction**: baseline/proof/negative-control; runnable PoC proving real impact
 - **Severity & fix regression**: dual CVSS vectors, four-axis variant search, patches with regression tests
 - **Any language, any scale**: mainstream languages covered; sharded audits with coverage ledger for large codebases
@@ -62,15 +62,15 @@ A confirmed finding must pass all of the following:
 
 ## Installation
 
-### Muse
+### Clone the Repository
 
 ```bash
-git clone https://github.com/hy0jer/code-security-audit.git ~/workspace/custom-skills/code-security-audit
+git clone https://github.com/hy0jer/code-security-audit.git
 ```
 
-### Other Agents (Claude Code / Codex, etc.)
+### Integrate into an Existing Toolchain
 
-Copy `SKILL.md`, `references/`, `scripts/`, and `assets/` into the corresponding agent's skills directory. `SKILL.md` is the entry point; references are loaded on demand.
+Copy `SKILL.md`, `references/`, `scripts/`, and `assets/` into the target tool's skills directory. `SKILL.md` is the entry point; references are loaded on demand.
 
 ### .skill Package
 
@@ -78,25 +78,25 @@ Download `code-security-audit-v2.skill` from Releases and install it using your 
 
 ## Usage
 
-No extra configuration after installation — assign audit tasks to the agent directly. The skill selects the mode by task type:
+Code Security Audit requires no extra configuration after installation. Select the audit mode by task type:
 
 ### Full Audit
 
 For taking over an unfamiliar project or a pre-release security check:
 
-> Audit https://github.com/example/project at version v1.2.3
+> Use Code Security Audit to audit https://github.com/example/project at version v1.2.3
 
-> Audit the code in this archive (attach the file)
+> Use Code Security Audit to audit the code in this archive (attach the file)
 
-The agent proceeds through architecture understanding, threat modeling, attack-surface identification, patch-history analysis, multi-strategy discovery, independent falsification, and isolated reproduction, then delivers the full report. Long audits persist state in a workspace ledger and can resume across sessions.
+The workflow proceeds through architecture understanding, threat modeling, attack-surface identification, patch-history analysis, multi-strategy discovery, independent falsification, and isolated reproduction, then delivers the full report. Long audits persist state in a workspace ledger and can resume across sessions.
 
 ### Targeted Audit
 
 For a known risk area or a specific vulnerability class:
 
-> Audit the src/auth module for authorization bypass
+> Use Code Security Audit to audit the src/auth module for authorization bypass
 
-> Check this project for SQL injection and file upload issues
+> Use Code Security Audit to check this project for SQL injection and file upload issues
 
 Out-of-scope areas are explicitly declared as uncovered in the report.
 
@@ -104,9 +104,9 @@ Out-of-scope areas are explicitly declared as uncovered in the report.
 
 Before merging a PR or after a version upgrade:
 
-> Review whether this PR introduces security issues (attach link or diff)
+> Use Code Security Audit to review whether this PR introduces security issues (attach link or diff)
 
-> Compare v1.2.2 and v1.2.3 for newly introduced risks
+> Use Code Security Audit to compare v1.2.2 and v1.2.3 for newly introduced risks
 
 Focus on removed or relaxed validations, plus their callers and callees.
 
@@ -114,7 +114,7 @@ Focus on removed or relaxed validations, plus their callers and callees.
 
 When receiving an external vulnerability report or scanner output:
 
-> Verify this vulnerability report finding by finding (attach the report)
+> Use Code Security Audit to verify this vulnerability report finding by finding (attach the report)
 
 Each finding gets a confirmed / rejected verdict with code evidence and reproduction results.
 
@@ -125,13 +125,13 @@ Each finding gets a confirmed / rejected verdict with code evidence and reproduc
 - **Evidence package**: PoC scripts, run logs, key screenshots, auto-redacted before submission
 - **Coverage ledger**: audited and unaudited scope, dismissed leads with reasons
 
-Only medium severity and above is reported; when nothing is confirmed, that conclusion is stated explicitly with the covered scope. Submission decisions stay with the user — the agent never submits on their behalf.
+Only medium severity and above is reported; when nothing is confirmed, that conclusion is stated explicitly with the covered scope. Submission decisions stay with the user — the toolkit never submits on their behalf.
 
 ## Repository Layout
 
 ```
 SKILL.md            Entry point: audit workflow, quality gates, safety boundaries
-references/         22 topical references (threat modeling, multi-agent, evidence ledger, variant analysis, etc.)
+references/         22 topical references (threat modeling, evidence ledger, variant analysis, etc.)
 scripts/            Reconnaissance and dangerous-sink scanning tools (read-only static analysis)
 assets/             Report templates and logo
 ```

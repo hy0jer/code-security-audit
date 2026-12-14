@@ -4,11 +4,11 @@
 
 # Code Security Audit
 
-**专业级 AI 自动化安全研究体系** —— 面向 AI Agent 的代码安全审计 Skill，从漏洞发现到负责任披露的完整闭环。
+**Code Security Audit** 是一套系统化的代码安全审计方法论与工具集，覆盖从漏洞发现、验证、定级到负责任披露的完整流程。
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Version](https://img.shields.io/badge/version-2.0.0-0aa2a5.svg)](#)
-[![Skill](https://img.shields.io/badge/type-agent--skill-0e5a7d.svg)](#)
+[![Skill](https://img.shields.io/badge/type-security--audit-0e5a7d.svg)](#)
 
 **简体中文** | [English](README.en.md)
 
@@ -20,7 +20,7 @@
 - **历史补丁分析**：识别不完整修复与 backport 缺口，确认发现严格查重（GHSA/NVD/OSV）
 - **多策略挖掘**：危险操作反向追踪、入口正向追踪、权限矩阵、变体分析并行
 - **调用链追踪与攻击路径推理**：缺陷链逐跳取证，单点发现建模为能力图求最小权限路径
-- **多 Agent 协同**：六角色分工、YAML 交接契约、证据账本分离事实/推断/未知
+- **多角色协同**：规划、挖掘、追踪、证伪、复现、报告六角色分工，证据账本分离事实/推断/未知
 - **独立证伪与隔离复现**：基线/证明/负对照三段对照，可运行 PoC 证明真实危害
 - **定级与修复回归**：CVSS 双向量定级、四轴变体搜索、补丁附回归测试
 - **任意语言与规模**：主流语言全覆盖，大代码库分片审计+覆盖账本
@@ -62,15 +62,15 @@
 
 ## 安装
 
-### Muse
+### 克隆仓库
 
 ```bash
-git clone https://github.com/hy0jer/code-security-audit.git ~/workspace/custom-skills/code-security-audit
+git clone https://github.com/hy0jer/code-security-audit.git
 ```
 
-### 其他 Agent（Claude Code / Codex 等）
+### 集成到现有工具链
 
-将 `SKILL.md`、`references/`、`scripts/`、`assets/` 复制到对应 Agent 的 skills 目录即可。`SKILL.md` 为入口，references 按需加载。
+将 `SKILL.md`、`references/`、`scripts/`、`assets/` 复制到目标工具的 skills 目录即可。`SKILL.md` 为入口，references 按需加载。
 
 ### .skill 打包版
 
@@ -78,25 +78,25 @@ git clone https://github.com/hy0jer/code-security-audit.git ~/workspace/custom-s
 
 ## 使用
 
-安装后无需额外配置，直接对 Agent 下达审计任务。Skill 会按任务类型自动选择模式：
+Code Security Audit 安装后无需额外配置，按任务类型选择审计模式即可：
 
 ### 全面审计
 
 适用于接手一个陌生项目、版本发布前安全检查：
 
-> 审计 https://github.com/example/project 这个项目，版本 v1.2.3
+> 使用 Code Security Audit 审计 https://github.com/example/project，版本 v1.2.3
 
-> 审计这个压缩包里的代码（附文件）
+> 使用 Code Security Audit 审计这个压缩包里的代码（附文件）
 
-Agent 依次完成架构理解、威胁建模、攻击面识别、历史补丁分析、多策略挖掘、独立证伪与隔离复现，最终交付完整报告。长审计的状态保存在工作区账本中，可跨会话恢复。
+依次完成架构理解、威胁建模、攻击面识别、历史补丁分析、多策略挖掘、独立证伪与隔离复现，最终交付完整报告。长审计的状态保存在工作区账本中，可跨会话恢复。
 
 ### 定向审计
 
 适用于已知风险面、只查某类问题：
 
-> 审计 src/auth 模块的权限绕过
+> 使用 Code Security Audit 审计 src/auth 模块的权限绕过
 
-> 检查这个项目的 SQL 注入和文件上传
+> 使用 Code Security Audit 检查这个项目的 SQL 注入和文件上传
 
 范围外区域会在报告中显式声明未覆盖。
 
@@ -104,9 +104,9 @@ Agent 依次完成架构理解、威胁建模、攻击面识别、历史补丁�
 
 适用于 PR 合并前、版本升级后：
 
-> 审查这个 PR 是否引入安全问题（附链接或 diff）
+> 使用 Code Security Audit 审查这个 PR 是否引入安全问题（附链接或 diff）
 
-> 对比 v1.2.2 和 v1.2.3，检查升级是否引入新风险
+> 使用 Code Security Audit 对比 v1.2.2 和 v1.2.3，检查升级是否引入新风险
 
 重点检查被删除或放宽的校验，以及其调用方与被调方。
 
@@ -114,7 +114,7 @@ Agent 依次完成架构理解、威胁建模、攻击面识别、历史补丁�
 
 适用于收到外部漏洞报告或扫描器结果时：
 
-> 复核这份漏洞报告，逐条判断成立与否（附报告）
+> 使用 Code Security Audit 复核这份漏洞报告，逐条判断成立与否（附报告）
 
 每条给出成立 / 不成立结论、代码依据与复现结果。
 
@@ -125,13 +125,13 @@ Agent 依次完成架构理解、威胁建模、攻击面识别、历史补丁�
 - **证据包**：PoC 脚本、运行日志、关键截图，提交前自动脱敏
 - **覆盖账本**：已审计与未审计范围、已排除线索及理由
 
-只报告中危及以上；无确认发现时明确给出该结论及覆盖范围。对外提交由使用者决策，Agent 不代提交。
+只报告中危及以上；无确认发现时明确给出该结论及覆盖范围。对外提交由使用者决策，工具不代提交。
 
 ## 目录结构
 
 ```
 SKILL.md            入口：审计流程、质量门、安全边界
-references/         22 个专题参考（威胁建模、多 Agent、证据账本、变体分析等）
+references/         22 个专题参考（威胁建模、证据账本、变体分析等）
 scripts/            侦察与危险点扫描工具（只读静态分析）
 assets/             报告模板与 logo
 ```
