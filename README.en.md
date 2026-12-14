@@ -78,14 +78,54 @@ Download `code-security-audit-v2.skill` from Releases and install it using your 
 
 ## Usage
 
-Ask the agent:
+No extra configuration after installation — assign audit tasks to the agent directly. The skill selects the mode by task type:
 
-- "Audit this project" — full audit
-- "Audit this module for SQL injection" — targeted audit
-- "Review whether this PR introduces security issues" — diff review
-- "Verify this vulnerability report" — per-finding falsification / confirmation
+### Full Audit
 
-Reports are bilingual by default. Each finding includes: title, CWE, CVSS 4.0 / 3.1, affected versions, root cause, call chain (file:line), prerequisites, reproduction steps, actual output, impact proof, fix patch, regression tests, confidence, and deduplication record.
+For taking over an unfamiliar project or a pre-release security check:
+
+> Audit https://github.com/example/project at version v1.2.3
+
+> Audit the code in this archive (attach the file)
+
+The agent proceeds through architecture understanding, threat modeling, attack-surface identification, patch-history analysis, multi-strategy discovery, independent falsification, and isolated reproduction, then delivers the full report. Long audits persist state in a workspace ledger and can resume across sessions.
+
+### Targeted Audit
+
+For a known risk area or a specific vulnerability class:
+
+> Audit the src/auth module for authorization bypass
+
+> Check this project for SQL injection and file upload issues
+
+Out-of-scope areas are explicitly declared as uncovered in the report.
+
+### Diff Review
+
+Before merging a PR or after a version upgrade:
+
+> Review whether this PR introduces security issues (attach link or diff)
+
+> Compare v1.2.2 and v1.2.3 for newly introduced risks
+
+Focus on removed or relaxed validations, plus their callers and callees.
+
+### Report Verification
+
+When receiving an external vulnerability report or scanner output:
+
+> Verify this vulnerability report finding by finding (attach the report)
+
+Each finding gets a confirmed / rejected verdict with code evidence and reproduction results.
+
+### Deliverables
+
+- **Audit report** (Chinese and English): each confirmed finding includes title, CWE, CVSS 4.0 / 3.1 vectors with rationale, affected versions, root cause, call chain (file:line), prerequisites, reproduction steps, actual output, impact proof, fix patch, regression tests, confidence, and deduplication record
+- **Submission sheet**: mapped to the target platform's form fields (GitHub GHSA / HackerOne / Butian, etc.), ready to paste
+- **Evidence package**: PoC scripts, run logs, key screenshots, auto-redacted before submission
+- **Coverage ledger**: audited and unaudited scope, dismissed leads with reasons
+
+Only medium severity and above is reported; when nothing is confirmed, that conclusion is stated explicitly with the covered scope. Submission decisions stay with the user — the agent never submits on their behalf.
 
 ## Repository Layout
 
