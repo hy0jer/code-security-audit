@@ -98,7 +98,7 @@ git clone https://github.com/hy0jer/code-security-audit.git ~/workspace/custom-s
 
 对 Agent 说：
 
-- “审计这个项目” —— 全面审计（0–12 阶段）
+- “审计这个项目” —— 全面审计
 - “审计这个模块的 SQL 注入” —— 定向审计
 - “审查这个 PR 是否引入安全问题” —— 差异审查
 - “复核这份漏洞报告” —— 逐条证伪 / 确认
@@ -108,7 +108,7 @@ git clone https://github.com/hy0jer/code-security-audit.git ~/workspace/custom-s
 ## 目录结构
 
 ```
-SKILL.md            入口：流水线、质量门、安全边界
+SKILL.md            入口：审计流程、质量门、安全边界
 references/         22 个专题参考（威胁建模、多 Agent、证据账本、变体分析等）
 scripts/            侦察与危险点扫描工具（只读静态分析）
 assets/             报告模板
